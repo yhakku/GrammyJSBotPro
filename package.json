@@ -15,6 +15,7 @@
     "grammy": "^1.48.1"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.14",
+    "prettier": "^3.10.3"
   }
 }
