@@ -1,13 +1,18 @@
-require('dotenv').config();
-const { Bot, GrammyError, HttpError } = require('grammy');
+import 'dotenv/config';
+import { Bot, GrammyError, HttpError } from 'grammy';
 
-const bot = new Bot(process.env.BOT_TOKEN);
+const BOT_API_KEY = process.env.BOT_TOKEN;
+if (!BOT_API_KEY) {
+  throw new Error('BOT_API_KEY is not defined');
+}
+
+const bot = new Bot(BOT_API_KEY);
 
 bot.command('start', (ctx) => {
   ctx.reply('Hello');
 });
 
-bot.on('msg', (ctx) => {
+bot.on('message:text', (ctx) => {
   ctx.reply(ctx.message.text);
 });
 
