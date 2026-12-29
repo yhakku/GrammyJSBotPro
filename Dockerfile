@@ -1,5 +1,5 @@
 # Базовый образ Node.js (легковесная версия на Alpine Linux)
-FROM node:18-alpine
+FROM node:24-alpine
 
 # Создаём рабочую директорию в контейнере
 WORKDIR /app

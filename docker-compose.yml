@@ -16,7 +16,7 @@ services:
       - app-network
 
   mongo:
-    image: mongo:6
+    image: mongo:8.0
     container_name: mongo-db
     environment:
       MONGO_INITDB_ROOT_USERNAME: root
