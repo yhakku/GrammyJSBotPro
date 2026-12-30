@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { Bot, GrammyError, HttpError } from 'grammy';
+import mongoose from 'mongoose';
 
 const BOT_API_KEY = process.env.BOT_TOKEN;
 if (!BOT_API_KEY) {
@@ -29,4 +30,19 @@ bot.catch((err) => {
   }
 });
 
-bot.start();
+async function startBot() {
+  const MONGODB_URL = process.env.MONGODB_URL;
+  if (!MONGODB_URL) {
+    throw new Error('MONGODB_URL is not defined');
+  }
+
+  try {
+    await mongoose.connect(MONGODB_URL);
+    bot.start();
+    console.log('MongoDB connected & bot started');
+  } catch (error) {
+    console.log('Error in startBor', error);
+  }
+}
+
+startBot();
