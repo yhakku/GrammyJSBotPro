@@ -14,9 +14,11 @@
   "type": "commonjs",
   "dependencies": {
     "dotenv": "^18.0.10",
-    "grammy": "^1.48.1"
+    "grammy": "^1.48.1",
+    "mongoose": "^9.14.1"
   },
   "devDependencies": {
+    "@types/mongoose": "^5.11.96",
     "@types/node": "^26.6.12",
     "nodemon": "^3.1.14",
     "prettier": "^3.10.3",
